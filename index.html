@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -5,7 +6,7 @@
     <title>tabs com api</title>
     <style>
         body{
-            font-family: arial ,sans-serfif;
+            font-family: arial ,sans-serif;
             max-width: 700px;
             margin: 40px auto;
             background: #f4f4f4;
@@ -19,7 +20,7 @@
             padding: 15px;
             cursor: pointer;
             border: none;
-            background-color: #ddd;
+            background: #ddd;
             font-size: 16px;
         }
         .tab-btn.active{
@@ -43,17 +44,18 @@
         }
         button{
             padding: 12px;
-            background-color: #28a745;
+            background: #28a745;
             color: white;
             border: none;
             width: 100%;
+            cursor: pointer;
             font-size: 16px;
             border-radius: 5px;
         }
         .resultado{
             margin-top: 15px;
             padding: 15px;
-            background-color: #eee;
+            background: #eee;
             border-radius: 5px;
             min-height: 40px;
         }
@@ -61,70 +63,67 @@
 </head>
 <body>
     <div class="tabs">
-        <button class="tab-btn active" onclick="abrirTab(0)">IMC</button>  
-        <button class="tab-btm" onclick="abrirTab(1)">media</button>
+        <button class="tab-btn active" onclick="abrirTab(0)">IMC </button>
+        <button class="tab-btn" onclick="abrirTab(1)">MEDIA </button>
     </div>
-
+    
     <div class="tab-content active">
-        <h2>Calccular IMC</h2>
-        <input type="text" id="nome" placeholder="Digite seu nome">
-        <input type="number" id="idade" placeholder="Digite sua idade">
-        <input type="number" id="altura" placeholder="Digite sua altura">
-        <input type="number" id="peso" placeholder="Digite seu peso">
-        <button onclick="calcularImc()">Calcular IMC</butto>
-            <div class="resultado" id="resultadoImc"></div>
+        <h2>calcular IMC</h2>
+        <input type="text" id="nome" placeholder=" Digite seu Nome">
+        <input type="number" id="idade" placeholder="Digite seu Idade">
+        <input type="number" id="altura" placeholder="Digite seu Altura">
+        <input type="number" id="peso" placeholder="Digite seu Peso">
+        <button onclick="calcularImc()">calcular IMC</button>
+        <div class="resultado" id="resultadoImc"> </div>
     </div>
-    <script>
-        function abrirTab(index) {
-            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.romove('active'));
-            document.querySelectorAll('.tab-btn').forEach(tab => bnt.classList.romove('active'));
 
-            document.querySelectorAll('.tab-content')[index].classlist.add('active');
-            document.querySelectorAll('tab-btn')[index].classlist.add('active');
+    <script>
+        function abrirTab(index){
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content')[index].classList.add('active');
+            document.querySelectorAll('.tab-btn')[index].classList.add('active');
         }
+
         function formatarResposta(resultado){
             if(resultado.erro){
-                return `<div style="color:#72ic24;padding:15px;background:#i8d7da;border:1px solid #f5c6cb;border-radius:5px;font-weinght:bold">
-                    erro:${resultado,erro}</div>`;
+                return `<div style="color:#721c24;padding:15px;background:#f8d7da;border:1px solid #f5c6cb;border-radius:5px;font-weight:bold">erro:${resultado.erro}</div>`;
             }
-            let html=`<div style="padding:15px;backgrond:#d4eda;color:#155724;border:1px solid #c3e6cb;border-radius:5px;"`;
-                html+=`<h3 style="margin-top=0;margin-bottom:15px; border-bottom:1px solid #c3e6cd;pading-bottom:5px;">sucesso</h3>`
-                html+=`<u1 style="list-style-type: none;padding-left:0;margin:0;"`;
-
-                for(conts[key,value]of Object.entries(resultado)){
-                    let label=key.charAt(0).toLocaleUpperCase()+key.slice(1)
-                    if(key.toLocaleUpperCase()==="imc"){
-                        label="IMC";
-                    }
-                    html+=`<li style="margin-bottom:8px;font-size:16px;">
-                    <strong style="color:#0b2e13">${label}</strong> ${value}
-                    </li>`
+            let html=`<div style="padding:15px;background:#d4edda;color:#155724;border:1px solid #c3e6cb;border-radius:5px;">`;
+            html+=`<h3 style="margin-top:0;margin-bottom:15px; border-bottom:1px solid #c3e6cb;padding-bottom:5px;">sucesso</h3>`;
+            html+=`<ul style="list-style-type: none;padding-left:0;margin:0;">`;
+            for(const[key,value] of Object.entries(resultado)){
+                let label=key.charAt(0).toUpperCase()+key.slice(1);
+                if(key.toLowerCase()==="imc"){
+                    label="IMC";
                 }
-                html+=`</lu>
-                </div>`;
-                return html;
-        }
-        async function calcularImc(){
-            const dados = {
-            nome:  document.getElementById("nome").value,
-            idade:  document.getElementById("idade").value,
-            altura:  document.getElementById("altura").value,
-            peso: document.getElementbyId("peso").value
+                html+=`<li style="margin-bottom:8px;font-size:16px;"><strong style="color:#0b2e13">${label}</strong> ${value}</li>`;
             }
-            try{
-const response = await fetch("http://localhost:3000/imc",{
-        method: "POST",
-        header: {
-            "content-type": "application/json"
-        },
-        body: JSON.Stringify(dados)
-})
-            const resultedo = await response. jason()
-            document.getElementById("resultadoImc").innerHTML = formatarResposta(resultado);
-            }catch (error) {
-            document.getElementById("resultadoImc").innerHTML = formatarResposta({
-            error: "Ocorreu um erro inesperado. Por favor tente mais tarde."
-            });
+            html+=`</ul></div>`;
+            return html;
+        }
+
+        async function calcularImc(){
+            const dados ={
+                nome :document.getElementById("nome").value,
+                idade :document.getElementById("idade").value,
+                altura :document.getElementById("altura").value,
+                peso :document.getElementById("peso").value
+            }
+            try {
+                const response = await fetch("http://localhost:3000/imc", {
+                    method: "POST",
+                    headers: {
+                        "content-type": "application/json"
+                    },
+                    body: JSON.stringify(dados)
+                });
+                const resultado = await response.json();
+                document.getElementById("resultadoImc").innerHTML = formatarResposta(resultado);
+            } catch (error) {
+                document.getElementById("resultadoImc").innerHTML = formatarResposta({
+                    erro: "Ocorreu um erro inesperado. Por favor tente novamente mais tarde."
+                });
             }
         }
     </script>
