@@ -3,6 +3,61 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>tabs com api</title>
+    <style>
+        body{
+            font-family: arial ,sans-serfif;
+            max-width: 700px;
+            margin: 40px auto;
+            background: #f4f4f4;
+        }
+        .tabs{
+            display: flex;
+            margin-bottom: 10px;
+        }
+        .tab-btn{
+            flex:1;
+            padding: 15px;
+            cursor: pointer;
+            border: none;
+            background-color: #ddd;
+            font-size: 16px;
+        }
+        .tab-btn.active{
+            background: #007bff;
+            color: white;
+        }
+        .tab-content{
+            display: none;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        .tab-content.active{
+            display: block;
+        }
+        input{
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            box-sizing: border-box;
+        }
+        button{
+            padding: 12px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            width: 100%;
+            font-size: 16px;
+            border-radius: 5px;
+        }
+        .resultado{
+            margin-top: 15px;
+            padding: 15px;
+            background-color: #eee;
+            border-radius: 5px;
+            min-height: 40px;
+        }
+    </style>
 </head>
 <body>
     <div class="tabs">
@@ -27,11 +82,34 @@
             document.querySelectorAll('.tab-content')[index].classlist.add('active');
             document.querySelectorAll('tab-btn')[index].classlist.add('active');
         }
+        function formatarResposta(resultado){
+            if(resultado.erro){
+                return `<div style="color:#72ic24;padding:15px;background:#i8d7da;border:1px solid #f5c6cb;border-radius:5px;font-weinght:bold">
+                    erro:${resultado,erro}</div>`;
+            }
+            let html=`<div style="padding:15px;backgrond:#d4eda;color:#155724;border:1px solid #c3e6cb;border-radius:5px;"`;
+                html+=`<h3 style="margin-top=0;margin-bottom:15px; border-bottom:1px solid #c3e6cd;pading-bottom:5px;">sucesso</h3>`
+                html+=`<u1 style="list-style-type: none;padding-left:0;margin:0;"`;
+
+                for(conts[key,value]of Object.entries(resultado)){
+                    let label=key.charAt(0).toLocaleUpperCase()+key.slice(1)
+                    if(key.toLocaleUpperCase()==="imc"){
+                        label="IMC";
+                    }
+                    html+=`<li style="margin-bottom:8px;font-size:16px;">
+                    <strong style="color:#0b2e13">${label}</strong> ${value}
+                    </li>`
+                }
+                html+=`</lu>
+                </div>`;
+                return html;
+        }
         async function calcularImc(){
             const dados = {
             nome:  document.getElementById("nome").value,
             idade:  document.getElementById("idade").value,
-            altura:  document.getElementById("peso").value,
+            altura:  document.getElementById("altura").value,
+            peso: document.getElementbyId("peso").value
             }
             try{
 const response = await fetch("http://localhost:3000/imc",{
